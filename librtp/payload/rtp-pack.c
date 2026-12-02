@@ -92,6 +92,8 @@ int rtp_pack_input(void* p, const void* data, int bytes, uint32_t timestamp)
 			return -1;
 		}
 
+		// 回调前推进 seq：回调内 FEC 预留需要看到“当前包之后”的序号。
+		++packer->pkt.rtp.seq;
 		r = packer->handler.packet(packer->cbparam, rtp, n, packer->pkt.rtp.timestamp, 0);
 		packer->handler.free(packer->cbparam, rtp);
 
